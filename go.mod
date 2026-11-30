@@ -3,7 +3,7 @@ module github.com/monobilisim/monokit2
 go 1.25.5
 
 require (
-	github.com/monobilisim/monokit_lib v0.0.0-20260721122204-8fbc84b69afe
+	github.com/monobilisim/monokit_lib v0.0.0-20261130003132-cd3d58ccff28
 	github.com/rs/zerolog v1.35.1
 )
 

@@ -70,6 +70,7 @@ func main() {
 			fmt.Println("Usage: monokit2 [command] [options]")
 			fmt.Println("reset               Delete monokit2's database and logs, --force is for without confirmation")
 			fmt.Println("-i, --interactive   Launch the interactive TUI interface")
+			fmt.Println("-i [pluginName]     Run a plugin in the TUI and watch its live output")
 			fmt.Println("-v, --version       Display the current version of monokit2")
 			fmt.Println("-d, --dependencies  List configuration file dependencies")
 			fmt.Println("Usage: monokit2 [pluginName] [pluginOptions]")
@@ -177,7 +178,12 @@ func main() {
 			lib.HandleShutdownNotifier(os.Args, logger)
 			return
 		case "-i", "--interactive", "interactive", "i", "tui":
-			if err := lib.RunTUI(version); err != nil {
+			tuiArgs := []string{}
+			if len(os.Args) > 2 {
+				tuiArgs = os.Args[2:3]
+			}
+
+			if err := lib.RunTUI(version, tuiArgs...); err != nil {
 				fmt.Printf("Error running TUI: %v\n", err)
 				os.Exit(1)
 			}
